@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fraud Detection</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Fraud Detection Prediction</h2>
+    <form method="POST" action="/predict">
+        <label>Transaction Type:</label>
+        <select name="type">
+            <option value="TRANSFER">TRANSFER</option>
+            <option value="CASH_OUT">CASH_OUT</option>
+            <option value="PAYMENT">PAYMENT</option>
+            <option value="DEBIT">DEBIT</option>
+        </select><br><br>
+
+        <label>Amount:</label>
+        <input type="text" name="amount" required><br><br>
+
+        <label>Old Balance (Origin):</label>
+        <input type="text" name="oldbalanceOrg" required><br><br>
+
+        <label>New Balance (Origin):</label>
+        <input type="text" name="newbalanceOrig" required><br><br>
+
+        <label>Old Balance (Destination):</label>
+        <input type="text" name="oldbalanceDest" required><br><br>
+
+        <label>New Balance (Destination):</label>
+        <input type="text" name="newbalanceDest" required><br><br>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <h3>Prediction: {{ prediction }}</h3>
+    {% endif %}
+</body>
+</html>
